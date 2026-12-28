@@ -13,6 +13,18 @@ docker compose up --build
 - API / Swagger: http://localhost:8000/docs
 - PostgreSQL: localhost:5432
 
+## Déploiement Vercel
+
+Le projet déploie le frontend Vite et l'API FastAPI comme services, avec `/api/*` routé vers l'API. Configurez les variables d'environnement suivantes dans Vercel avant le déploiement:
+
+- `DATABASE_URL`: URL d'une base PostgreSQL persistante. Les URL `postgres://` et `postgresql://` sont automatiquement adaptées au pilote psycopg installé.
+- `SECRET_KEY`: clé aléatoire d'au moins 32 caractères. Générez-en une avec `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+- `BLOB_READ_WRITE_TOKEN`: jeton d'un store Vercel Blob **privé**. Les documents importés sont stockés et téléchargés depuis ce store; en local, ils restent dans `backend/uploads`.
+
+L'API refuse de démarrer sur Vercel si l'une de ces valeurs manque ou si la base de données est SQLite. Les fichiers déjà enregistrés dans le stockage local doivent être transférés séparément vers Blob.
+
+Pour lancer les tests frontend, exécutez `npm test` depuis `frontend`.
+
 ## Mode local sans Docker
 
 ```bash

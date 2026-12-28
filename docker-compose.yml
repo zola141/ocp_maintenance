@@ -18,7 +18,7 @@ services:
   backend:
     build: ./backend
     environment:
-      DATABASE_URL: postgresql+psycopg://ocp:${POSTGRES_PASSWORD:-ocp}@postgres:5432/ocp_maintenance
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ocp}:${POSTGRES_PASSWORD:-ocp}@postgres:5432/${POSTGRES_DB:-ocp_maintenance}
       SECRET_KEY: ${SECRET_KEY:-local-development-change-me}
     ports:
       - "8000:8000"
@@ -30,8 +30,6 @@ services:
 
   frontend:
     build: ./frontend
-    environment:
-      VITE_API_URL: http://localhost:8000/api
     ports:
       - "5173:80"
     depends_on:

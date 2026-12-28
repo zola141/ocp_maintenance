@@ -730,7 +730,7 @@ function Documents(){
     }catch(error){setError(apiError(error,'Échec du téléversement.'))}
     finally{setSaving(false)}
   }
-  const apiBase=import.meta.env.VITE_API_URL||'http://localhost:8000/api'
+  const apiBase=import.meta.env.VITE_API_URL||'/api'
   return <ActionPage title="Documents" action="Téléverser" onAction={()=>{setOpen(true);setError('')}}>
     {open&&<FormDialog title="Téléverser un document" onClose={()=>{setOpen(false);setError('')}}>
       <form onSubmit={uploadDocument}><div className="form-grid">
