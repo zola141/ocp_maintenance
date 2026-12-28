@@ -23,6 +23,17 @@ Le projet déploie le frontend Vite et l'API FastAPI comme services, avec `/api/
 
 L'API refuse de démarrer sur Vercel si l'une de ces valeurs manque ou si la base de données est SQLite. Les fichiers déjà enregistrés dans le stockage local doivent être transférés séparément vers Blob.
 
+### Réinitialiser le mot de passe d'un compte
+
+Pour récupérer un compte sans effacer la base de données:
+
+1. Générez un secret temporaire avec `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+2. Ajoutez-le comme variable d'environnement Vercel `PASSWORD_RESET_TOKEN`, puis redéployez.
+3. Appelez l'API avec `curl -X POST "https://VOTRE-DOMAINE/api/auth/reset-password" -H "Content-Type: application/json" -H "X-Password-Reset-Token: VOTRE_SECRET" -d '{"email":"admin@ocp.demo","password":"VotreNouveauMotDePasse"}'`. Remplacez le domaine, l'adresse exacte du compte et le secret. Le mot de passe doit contenir au moins 8 caractères; l'API répond 404 si l'adresse n'existe pas.
+4. Vérifiez la connexion, puis supprimez immédiatement `PASSWORD_RESET_TOKEN` des variables d'environnement Vercel et redéployez.
+
+Ne partagez pas le secret et ne le mettez pas dans le dépôt.
+
 Pour lancer les tests frontend, exécutez `npm test` depuis `frontend`.
 
 ## Mode local sans Docker
