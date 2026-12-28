@@ -1,10 +1,9 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import SecretStr, model_validator
+from pydantic import model_validator
 
 class Settings(BaseSettings):
     database_url: str = "sqlite:///./ocp.db"
     secret_key: str = "local-development-change-me"
-    password_reset_token: SecretStr | None = None
     access_token_expire_minutes: int = 480
     upload_dir: str = "./uploads"
     blob_read_write_token: str | None = None
@@ -13,8 +12,6 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_vercel_settings(self):
-        if self.password_reset_token and len(self.password_reset_token.get_secret_value()) < 32:
-            raise ValueError("PASSWORD_RESET_TOKEN must be at least 32 characters")
         if self.vercel:
             missing = []
             if not self.database_url.lower().startswith(("postgres://", "postgresql://", "postgresql+psycopg://")):

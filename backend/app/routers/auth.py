@@ -1,34 +1,11 @@
-import hmac
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from app.core.config import settings
 from app.core.database import get_db
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models.models import User
-from app.schemas.schemas import LoginRequest, PasswordResetRequest, TokenResponse, UserCreate, UserOut
+from app.schemas.schemas import LoginRequest, TokenResponse, UserCreate, UserOut
 
 router = APIRouter(prefix="/auth", tags=["Authentification"])
-
-@router.post("/reset-password")
-def reset_password(
-    data: PasswordResetRequest,
-    db: Session = Depends(get_db),
-    reset_token: str | None = Header(default=None, alias="X-Password-Reset-Token"),
-):
-    configured_token = settings.password_reset_token
-    if (
-        configured_token is None
-        or reset_token is None
-        or not hmac.compare_digest(reset_token, configured_token.get_secret_value())
-    ):
-        raise HTTPException(status_code=403, detail="Réinitialisation non autorisée")
-
-    user = db.query(User).filter(User.email == data.email).first()
-    if not user:
-        raise HTTPException(status_code=404, detail="Utilisateur introuvable")
-    user.password_hash = hash_password(data.password)
-    db.commit()
-    return {"message": "Mot de passe réinitialisé"}
 
 @router.post("/login", response_model=TokenResponse)
 def login(data: LoginRequest, db: Session = Depends(get_db)):
