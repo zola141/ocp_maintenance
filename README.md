@@ -23,6 +23,10 @@ Le projet déploie le frontend Vite et l'API FastAPI comme services, avec `/api/
 
 L'API refuse de démarrer sur Vercel si l'une de ces valeurs manque ou si la base de données est SQLite. Les fichiers déjà enregistrés dans le stockage local doivent être transférés séparément vers Blob.
 
+### Compte administrateur de démonstration
+
+À chaque démarrage, l'application définit le mot de passe de `admin@ocp.demo` sur `Admin123!`. Les autres comptes et les données existantes ne sont pas supprimés. Ce comportement est uniquement destiné aux déploiements de test: toute personne connaissant ces identifiants peut accéder au compte administrateur. Ne l'utilisez pas pour un site en production.
+
 Pour lancer les tests frontend, exécutez `npm test` depuis `frontend`.
 
 ## Mode local sans Docker

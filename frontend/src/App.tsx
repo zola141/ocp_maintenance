@@ -53,7 +53,7 @@ const nav = [
 
 function Login({onLogin}:{onLogin:(role:string,name:string)=>void}) {
   const [email,setEmail]=useState('admin@ocp.demo'); const [password,setPassword]=useState('Admin123!'); const [error,setError]=useState('')
-  const submit=async(e:FormEvent)=>{e.preventDefault();try{const {data}=await api.post('/auth/login',{email,password});localStorage.setItem('ocp_token',data.access_token);onLogin(data.role,data.full_name)}catch{setError('Identifiants invalides')}}
+  const submit=async(e:FormEvent)=>{e.preventDefault();try{const {data}=await api.post('/auth/login',{email,password});localStorage.setItem('ocp_token',data.access_token);onLogin(data.role,data.full_name)}catch(error){setError(apiError(error,'Impossible de contacter le serveur. Vérifiez la connexion à l’API et réessayez.'))}}
   return <div className="login"><div className="login-brand"><div className="brand-mark">OCP</div><h1>Smart Maintenance</h1><p>Plateforme industrielle de maintenance</p></div><form onSubmit={submit}><h2>Connexion sécurisée</h2>{error&&<div className="error">{error}</div>}<label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Mot de passe<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button>Se connecter</button><small>Démonstration : admin@ocp.demo / Admin123!</small></form></div>
 }
 
